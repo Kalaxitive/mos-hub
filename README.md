@@ -1,5 +1,7 @@
 # This is a template repository for MOS Hub
 
+**Other repositories:**
+
 ```
 https://github.com/ich777/mos-templates
 https://github.com/s3ppo/docker_json_templates

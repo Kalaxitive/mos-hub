@@ -1,0 +1,85 @@
+{
+  "name": "Sabnzbd",
+  "repo": "lscr.io/linuxserver/sabnzbd:latest",
+  "category": [
+    "downloaders"
+  ],
+  "registry": null,
+  "network": "host",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8080]",
+  "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sabnzbd.svg",
+  "project": "https://github.com/sabnzbd/sabnzbd",
+  "support": "https://sabnzbd.org/donate",
+  "description": "Sabnzbd makes Usenet as simple and streamlined as possible by automating everything we can. All you have to do is add an .nzb. SABnzbd takes over from there, where it will be automatically downloaded, verified, repaired, extracted and filed away with zero human interaction.",
+  "paths": [
+    {
+      "name": "Appdata",
+      "host": "mnt/cache/appdata/sabnzbd",
+      "container": "/config",
+      "mode": "rw",
+      "description": "Persistent config files.",
+      "required": true
+    },
+    {
+      "name": "Downloads",
+      "host": "/mnt/data/downloads",
+      "container": "/downloads",
+      "mode": "rw",
+      "description": "Optional: path to download dirrectory (recommended).",
+      "required": false
+    },
+    {
+      "name": "Incomplete Downloads",
+      "host": "/mnt/data/downloads/incomplete",
+      "container": "/incomplete-downloads",
+      "mode": "rw",
+      "description": "Optional: path to incomplete download dirrectory.",
+      "required": false
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port: 8080",
+      "host": "8080",
+      "container": "8080",
+      "protocol": "tcp",
+      "description": "HTTP port for the WebUI.",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "PUID",
+      "key": "PUID",
+      "value": "500",
+      "description": "Container UserID",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "PGID",
+      "key": "PGID",
+      "value": "500",
+      "description": "Container GroupID",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "UMASK",
+      "key": "UMASK",
+      "value": "002",
+      "description": "Container UMASK",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

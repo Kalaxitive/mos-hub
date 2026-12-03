@@ -1,0 +1,70 @@
+{
+  "name": "Profilarr",
+  "repo": "ghcr.io/dictionarry-hub/profilarr:latest",
+  "category": [
+    "utilities",
+    "misc"
+  ],
+  "registry": null,
+  "network": "host",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:6868]",
+  "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/profilarr.svg",
+  "project": "https://github.com/Dictionarry-Hub/Profilarr",
+  "support": "https://github.com/sponsors/Dictionarry-Hub",
+  "description": "Configuration management tool for Radarr/Sonarr that automates importing and version control of custom formats and quality profiles. ",
+  "paths": [
+    {
+      "name": "Appdata",
+      "host": "mnt/cache/appdata/profilarr",
+      "container": "/config",
+      "mode": "rw",
+      "description": "Persistent config files.",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port: 6868",
+      "host": "6868",
+      "container": "6868",
+      "protocol": "tcp",
+      "description": "HTTP port for the WebUI.",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "PUID",
+      "key": "PUID",
+      "value": "500",
+      "description": "Container UserID",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "PGID",
+      "key": "PGID",
+      "value": "500",
+      "description": "Container GroupID",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "UMASK",
+      "key": "UMASK",
+      "value": "002",
+      "description": "Container UMASK",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

@@ -20,7 +20,7 @@
   "paths": [
     {
       "name": "Appdata",
-      "host": "mnt/cache/appdata/sabnzbd",
+      "host": "/mnt/cache/appdata/sabnzbd",
       "container": "/config",
       "mode": "rw",
       "description": "Persistent config files.",

@@ -20,7 +20,7 @@
   "paths": [
     {
       "name": "Appdata",
-      "host": "/mnt/abby/appdata/apprise-api",
+      "host": "/mnt/cache/appdata/apprise-api",
       "container": "/config",
       "mode": "rw",
       "description": "Persistent config files",
@@ -28,7 +28,7 @@
     },
     {
       "name": "Attachments",
-      "host": "/mnt/abby/appdata/apprise-api/attachments",
+      "host": "/mnt/cache/appdata/apprise-api/attachments",
       "container": "/attachments",
       "mode": "rw",
       "description": "Temporary storage for attachments when sent with notifications.",

@@ -21,7 +21,7 @@
   "paths": [
     {
       "name": "Appdata",
-      "host": "mnt/cache/appdata/profilarr",
+      "host": "/mnt/cache/appdata/profilarr",
       "container": "/config",
       "mode": "rw",
       "description": "Persistent config files.",

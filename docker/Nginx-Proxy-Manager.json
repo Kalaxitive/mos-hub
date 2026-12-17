@@ -21,7 +21,7 @@
   "paths": [
     {
       "name": "Appdata",
-      "host": "mnt/cache/appdata/NginxProxyManager",
+      "host": "/mnt/cache/appdata/NginxProxyManager",
       "container": "/config",
       "mode": "rw",
       "description": "Persistent config files.",
